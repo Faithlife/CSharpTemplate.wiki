@@ -50,6 +50,8 @@ git commit -m "Globally replace template placeholder strings."
 1. Go back to the GitHub repo page
 2. Follow the instructions under "…or push an existing repository from the command line"
 
-## Enable GitHub Pages
+## Change more GitHub settings
 
-Go back to the repo settings back and enable GitHub Pages for the "master branch /docs folder".
+1. Go back to the repo settings page
+2. Under **Options**, enable GitHub Pages for the "master branch /docs folder".
+3. Under **Branches**, select `master` under **Protected Branches** and check **Protect this branch**.
