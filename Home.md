@@ -23,11 +23,38 @@ git add -A
 git commit -m "Globally replace template placeholder strings."
 ```
 
+## Create a gh-pages branch for documentation
+
+```
+# create a new branch with no content
+git checkout --orphan gh-pages
+git rm -rf .
+git clean -fdx
+
+# initialize with the template's docs
+git remote add template git@github.com:Faithlife/CSharpTemplate.git
+git fetch template
+git reset --hard template/gh-pages
+
+# customize the template
+\\dev\util\FindReplaceCode\FindReplaceCode . ProjectName Faithlife.Xyz RepoName FaithlifeXyz
+git add -A
+git commit -m "Replace documentation template placeholder strings."
+```
+
 ## Create a repository
 
 1. Create a new repository at https://github.com/Faithlife.
-2. Click the button to add collaborators; add **Coders** with **Write** permission.
+2. Click the button to add collaborators; add **Builders** with **Write** permission; add **Coders** with **Write** permission.
 3. Click Options; disable Wiki and Projects.
+
+## Push the documentation branch
+
+```
+# add the origin; the exact URL to use is at the GitHub repo main page
+git remote add origin git@github.com:Faithlife/[RepoName].git
+git push -u origin gh-pages
+```
 
 ## Set up CI builds
 
@@ -45,13 +72,16 @@ git commit -m "Globally replace template placeholder strings."
 2. Click **New Project**.
 3. Find FaithlifeXyz in the list and click the **Add** button that appears on the far right on hover.
 
-## Push code
+## Push the code
 
-1. Go back to the GitHub repo page
-2. Follow the instructions under "…or push an existing repository from the command line"
+```
+git checkout master
+git push -u origin 
+```
 
 ## Change more GitHub settings
 
 1. Go back to the repo settings page
-2. Under **Options**, enable GitHub Pages for the "master branch /docs folder".
-3. Under **Branches**, select `master` under **Protected Branches** and check **Protect this branch**.
+2. Under **Branches**:
+  1. Change default branch to `master`; click **Update**
+  2. Select `master` under **Protected Branches** and check **Protect this branch**.
