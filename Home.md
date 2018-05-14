@@ -76,7 +76,7 @@ git push -u origin gh-pages
 
 ```
 git checkout master
-git push -u origin 
+git push --set-upstream origin master
 ```
 
 ## Change more GitHub settings
