@@ -45,8 +45,9 @@ git commit -m "Replace documentation template placeholder strings."
 ## Create a repository
 
 1. Create a new repository at https://github.com/Faithlife.
-2. Click the button to add collaborators; add **Builders** with **Write** permission; add **Coders** with **Write** permission.
-3. Click Options; disable Wiki and Projects.
+2. Click the button to add a team; add **Coders** with **Admin** permission.
+3. Click the button to add collaborators; add **faithlifebuildbot** with **Write** permission.
+4. Click Options; disable Wiki and Projects.
 
 ## Push the documentation branch
 
