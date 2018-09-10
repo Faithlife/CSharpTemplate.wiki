@@ -18,7 +18,8 @@ git branch -D template
 ## Modify the code
 
 ``` 
-\\dev\util\FindReplaceCode\FindReplaceCode . ProjectName Faithlife.Xyz RepoName FaithlifeXyz
+dotnet tool install Faithlife.FindReplaceCode.Tool --global
+findreplacecode . ProjectName Faithlife.Xyz RepoName FaithlifeXyz
 git add -A
 git commit -m "Globally replace template placeholder strings."
 ```
@@ -37,7 +38,7 @@ git fetch template
 git reset --hard template/gh-pages
 
 # customize the template
-\\dev\util\FindReplaceCode\FindReplaceCode . ProjectName Faithlife.Xyz RepoName FaithlifeXyz
+findreplacecode . ProjectName Faithlife.Xyz RepoName FaithlifeXyz
 git add -A
 git commit -m "Replace documentation template placeholder strings."
 ```
