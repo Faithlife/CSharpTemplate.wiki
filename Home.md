@@ -17,8 +17,10 @@ git branch -D template
 
 ## Modify the code
 
-``` 
+```
+# install findreplacecode if necessary
 dotnet tool install Faithlife.FindReplaceCode.Tool --global
+
 findreplacecode . ProjectName Faithlife.Xyz RepoName FaithlifeXyz
 git add -A
 git commit -m "Globally replace template placeholder strings."
