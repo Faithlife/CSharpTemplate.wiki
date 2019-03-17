@@ -7,7 +7,7 @@ Because all repos are cloned from this one, they share a common history and `git
 In the `FaithlifeXyz` working copy, execute these commands to add the template origin:
 
 ```
-git remote add template git@github.com:Faithlife/CSharpTemplate.git
+git remote add template https://github.com/Faithlife/CSharpTemplate.git
 ```
 
 ## Merge in latest changes
