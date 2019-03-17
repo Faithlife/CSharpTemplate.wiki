@@ -6,7 +6,7 @@ Follow these steps to create a new project/repo based on this template. It is as
 
 ```
 # clone the template repo
-git clone git@github.com:Faithlife/CSharpTemplate.git FaithlifeXyz
+git clone https://github.com/Faithlife/CSharpTemplate.git FaithlifeXyz
 
 # remove the template repository as the origin (a new origin will be added later)
 cd FaithlifeXyz
@@ -35,7 +35,7 @@ git rm -rf .
 git clean -fdx
 
 # initialize with the template's docs
-git remote add template git@github.com:Faithlife/CSharpTemplate.git
+git remote add template https://github.com/Faithlife/CSharpTemplate.git
 git fetch template
 git reset --hard template/gh-pages
 
@@ -56,7 +56,7 @@ git commit -m "Replace documentation template placeholder strings."
 
 ```
 # add the origin; the exact URL to use is at the GitHub repo main page
-git remote add origin git@github.com:Faithlife/[RepoName].git
+git remote add origin https://github.com/Faithlife/[RepoName].git
 git push -u origin gh-pages
 ```
 
