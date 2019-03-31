@@ -6,13 +6,11 @@ Follow these steps to create a new project/repo based on the `faithlife-build` t
 
 ```
 # clone the template repo
-git clone https://github.com/Faithlife/CSharpTemplate.git FaithlifeXyz -b faithlife-build
+git clone https://github.com/Faithlife/CSharpTemplate.git FaithlifeXyz -b faithlife-build -o template
 
-# remove the template repository as the origin (a new origin will be added later)
+# create master branch
 cd FaithlifeXyz
-git remote rm origin
 git checkout -b master
-git branch -D faithlife-build
 ```
 
 ## Modify the code
