@@ -1,91 +1,43 @@
 # Faithlife C# Template Project
 
-Follow these steps to create a new project/repo based on this template. It is assumed that the project name has one or more periods, e.g., `Faithlife.Xyz`, and the repo name does not, e.g., `FaithlifeXyz`. In the instructions below, replace these terms with your project's/repo's name as appropriate.
-
-## Clone the template
-
-```
-# clone the template repo
-git clone https://github.com/Faithlife/CSharpTemplate.git FaithlifeXyz
-
-# remove the template repository as the origin (a new origin will be added later)
-cd FaithlifeXyz
-git remote rm origin
-git checkout -b master
-git branch -D template
-```
-
-## Modify the code
-
-```
-# install findreplacecode if necessary
-dotnet tool install Faithlife.FindReplaceCode.Tool --global
-
-findreplacecode . ProjectName Faithlife.Xyz RepoName FaithlifeXyz
-git add -A
-git commit -m "Globally replace template placeholder strings."
-```
-
-## Create a gh-pages branch for documentation
-
-```
-# create a new branch with no content
-git checkout --orphan gh-pages
-git rm -rf .
-git clean -fdx
-
-# initialize with the template's docs
-git remote add template https://github.com/Faithlife/CSharpTemplate.git
-git fetch template
-git reset --hard template/gh-pages
-
-# customize the template
-findreplacecode . ProjectName Faithlife.Xyz RepoName FaithlifeXyz
-git add -A
-git commit -m "Replace documentation template placeholder strings."
-```
+Follow these steps to create a new project/repo based on the `faithlife-build` template. It is assumed that the project name has one or more periods, e.g., `Faithlife.Xyz`, and the repo name does not, e.g., `FaithlifeXyz`. In the instructions below, replace these terms with your project's/repo's name as appropriate.
 
 ## Create a repository
 
-1. Create a new repository at https://github.com/Faithlife.
-2. Click the button to add a team; add **Coders** with **Admin** permission.
-3. Click the button to add collaborators; add **faithlifebuildbot** with **Write** permission.
-4. Click Options; disable Wiki and Projects.
+1. Create a new repository at https://github.com/Faithlife. (Don't initialize with any files.)
+1. In Settings, disable **Wiki** and **Projects**.
+1. Set **GitHub Pages** to `master` branch and `/docs` folder.
+1. Add team **Coders** with **Admin** permission.
+1. Add collaborator **faithlifebuildbot** with **Write** permission.
 
-## Push the documentation branch
-
-```
-# add the origin; the exact URL to use is at the GitHub repo main page
-git remote add origin https://github.com/Faithlife/[RepoName].git
-git push -u origin gh-pages
-```
-
-## Set up CI builds
-
-### Travis CI
-
-1. Go to https://travis-ci.org/.
-2. Click `+` next to "My Repositories".
-3. Click Faithlife on the left.
-4. Click **Sync account** button in top right.
-5. Find FaithlifeXyz in the list and enable it.
-
-### Appveyor
-
-1. Go to https://ci.appveyor.com/projects.
-2. Click **New Project**.
-3. Find FaithlifeXyz in the list and click the **Add** button that appears on the far right on hover.
-
-## Push the code
+## Clone the repository and merge the template
 
 ```
-git checkout master
-git push --set-upstream origin master
+git clone https://github.com/Faithlife/FaithlifeXyz.git
+cd FaithlifeXyz
+git remote add template https://github.com/Faithlife/CSharpTemplate.git
+git fetch template faithlife-build
+git checkout -b master
+git merge template/faithlife-build
 ```
 
-## Change more GitHub settings
+## Modify the code and push to origin
 
-1. Go back to the repo settings page
-2. Under **Branches**:
-  1. Change default branch to `master`; click **Update**
-  2. Select `master` under **Protected Branches** and check **Protect this branch**.
+```
+dotnet tool update Faithlife.FindReplaceCode.Tool --global
+findreplacecode . ProjectName Faithlife.Xyz RepoName FaithlifeXyz
+git add -A
+git commit -m "Replace template placeholders."
+git push -u origin master
+```
+
+## Set project description
+
+1. On the main repository page, provide a reasonable description.
+1. Change the description in `README.md` and `Faithlife.Xyz.csproj` to match.
+1. Consider adding matching tags to the repository and to `Faithlife.Xyz.csproj`.
+
+## Improve repository home page
+
+1. Use `https://faithlife.github.io/FaithlifeXyz/` as the website.
+1. Uncheck **Releases**, **Packages**, and **Environments**.
