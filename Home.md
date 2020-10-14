@@ -41,3 +41,14 @@ git push -u origin master
 
 1. Use `https://faithlife.github.io/FaithlifeXyz/` as the website.
 1. Uncheck **Releases**, **Packages**, and **Environments**.
+
+## Integrate latest template changes
+
+If the template changes in the future, it is easy to integrate into repositories that use it.
+
+```
+git fetch template faithlife-build
+git merge --no-commit template/faithlife-build
+```
+
+Resolve any merge conflicts, run the test suite, etc. If everything passes, commit and push the changes.
