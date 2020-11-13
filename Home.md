@@ -6,7 +6,6 @@ Follow these steps to create a new project/repo based on the `faithlife-build` t
 
 1. Create a new repository at https://github.com/Faithlife. (Don't initialize with any files.)
 1. In Settings, disable **Wiki** and **Projects**.
-1. Set **GitHub Pages** to `master` branch and `/docs` folder.
 1. Add team **Coders** with **Admin** permission.
 1. Add collaborator **faithlifebuildbot** with **Write** permission.
 
@@ -37,9 +36,10 @@ git push -u origin master
 1. Change the description in `README.md` and `Faithlife.Xyz.csproj` to match.
 1. Consider adding matching tags to the repository and to `Faithlife.Xyz.csproj`.
 
-## Improve repository home page
+## Update repository settings
 
-1. Use `https://faithlife.github.io/FaithlifeXyz/` as the website.
+1. In Settings, set **GitHub Pages** to `master` branch and `/docs` folder.
+1. On the repository home page, use `https://faithlife.github.io/FaithlifeXyz/` as the website.
 1. Uncheck **Releases**, **Packages**, and **Environments**.
 
 ## Integrate latest template changes
