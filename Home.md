@@ -9,15 +9,33 @@ Follow these steps to create a new project/repo based on the `faithlife-build` t
 1. Add team **Coders** with **Admin** permission.
 1. Add collaborator **faithlifebuildbot** with **Write** permission.
 
-## Clone the repository and merge the template
+## Clone the repository
 
 ```
 git clone https://github.com/Faithlife/FaithlifeXyz.git
 cd FaithlifeXyz
-git remote add template https://github.com/Faithlife/CSharpTemplate.git
-git fetch template faithlife-build
+```
+
+## Fetch the template
+
+```
+git remote add template https://github.com/Faithlife/CSharpTemplate.git --no-tags -t faithlife-build
+git fetch template
+```
+
+## Merge the template
+
+For a new repository with no commits:
+
+```
 git checkout -b master
 git merge template/faithlife-build
+```
+
+For a repository with existing commits:
+
+```
+git merge --no-commit --allow-unrelated-histories template/faithlife-build
 ```
 
 ## Modify the code and push to origin
@@ -47,7 +65,7 @@ git push -u origin master
 If the template changes in the future, it is easy to integrate into repositories that use it.
 
 ```
-git fetch template faithlife-build
+git fetch template
 git merge --no-commit template/faithlife-build
 ```
 
