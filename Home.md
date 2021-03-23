@@ -6,7 +6,7 @@ Follow these steps to create a new project/repo based on the `faithlife-build` t
 
 1. Create a new repository at https://github.com/Faithlife. (Don't initialize with any files.)
 1. In Settings, disable **Wiki** and **Projects**.
-1. Add team **Coders** with **Admin** permission.
+1. Add team **Faithlife/Coders** with **Admin** permission.
 1. Add collaborator **faithlifebuildbot** with **Write** permission.
 
 ## Clone the repository
