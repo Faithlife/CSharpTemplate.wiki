@@ -70,3 +70,16 @@ git merge --no-commit template/faithlife-build
 ```
 
 Resolve any merge conflicts, run the test suite, etc. If everything passes, commit and push the changes.
+
+## Create new docs branch
+
+Make sure you have no uncommitted changes, then:
+
+```
+git checkout --orphan docs
+git clean -fdx
+git rm -rf .
+git merge --no-commit --allow-unrelated-histories template/faithlife-docs
+```
+
+etc.
