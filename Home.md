@@ -82,4 +82,6 @@ git rm -rf .
 git merge --no-commit --allow-unrelated-histories template/faithlife-docs
 ```
 
-etc.
+Make necessary changes and push to `origin`.
+
+In GitHub, open the repository settings and change Pages > Branch to `docs`, change the path to `/ (root)`, and hit Save.
